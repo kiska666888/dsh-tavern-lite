@@ -1,0 +1,5 @@
+﻿# 运行/调试产物
+*.log
+node_modules/.cache/
+.DS_Store
+Thumbs.db

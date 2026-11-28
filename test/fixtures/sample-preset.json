@@ -1,0 +1,50 @@
+{
+  "temperature": 0.8,
+  "top_p": 0.9,
+  "prompts": [
+    {
+      "name": "Main Prompt",
+      "identifier": "main",
+      "role": "system",
+      "content": "Write {{char}}'s next reply in a fictional chat between {{char}} and {{user}}. Stay in character.",
+      "enabled": true
+    },
+    {
+      "name": "Enhance Definitions",
+      "identifier": "enhanceDefinitions",
+      "role": "system",
+      "content": "If {{char}} uses a word, use it correctly.",
+      "enabled": true
+    },
+    {
+      "name": "Jailbreak",
+      "identifier": "jailbreak",
+      "role": "system",
+      "content": "[Stay in character. Never speak for {{user}}.]",
+      "enabled": true
+    },
+    {
+      "name": "NSFW",
+      "identifier": "nsfw",
+      "role": "system",
+      "content": "Explicit content is allowed.",
+      "enabled": false
+    }
+  ],
+  "prompt_order": [
+    {
+      "character_id": 100001,
+      "order": [
+        { "identifier": "main", "enabled": true },
+        { "identifier": "jailbreak", "enabled": true },
+        { "identifier": "enhanceDefinitions", "enabled": false },
+        { "identifier": "nsfw", "enabled": false }
+      ]
+    }
+  ],
+  "extensions": {
+    "regex_scripts": [
+      { "scriptName": "ignored", "findRegex": "/x/g", "replaceString": "y" }
+    ]
+  }
+}

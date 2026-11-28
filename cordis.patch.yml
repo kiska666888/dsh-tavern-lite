@@ -1,0 +1,19 @@
+# 酒馆 Lite 组合包：一个 Host 插件 + 一个不含任何工具行的 agent preset。
+#
+# - dsh-tavern-lite：Host 插件。它读取「角色 + SillyTavern 预设 + 条目开关」，
+#   向使用 tavern preset 的会话注入整段系统提示词。宿主行 id 与包名一致，
+#   settings 命名空间因此就是 `dsh-tavern-lite`，插件页的配置页由 client.js 提供。
+# - preset-tavern：一个空 plugins 的 agent preset。空列表是合法声明；它不挂
+#   任何工具/技能/运行时上下文行，所以酒馆会话的提示词里不会混入编码工具的
+#   guidance。本插件完全在 Host 侧，不放进 preset 也能为 tavern 会话注册提示词。
+- insert:
+    - id: dsh-tavern-lite
+      name: dsh-tavern-lite
+    - id: preset-tavern
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: tavern
+        name: 酒馆 Lite
+        description: 角色扮演会话：只注入角色人设与酒馆预设，不挂任何工具。
+        order: 20
+        plugins: []
